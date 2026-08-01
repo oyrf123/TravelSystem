@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI 智能旅行推荐系统 — 根据你的偏好，遇见下一程" />
+  <title>旅途 · AI 旅行推荐</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="wordmark">旅 途</span>
+      <div class="header-right">
+        <span class="tagline">AI 旅行推荐</span>
+        <div id="auth-user" class="user-area" hidden>
+          <span class="user-greeting" id="user-name"></span>
+          <button type="button" id="logout-btn" class="link-btn">退出</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 登录 / 注册视图 -->
+  <section id="auth-view" class="auth-section">
+    <div class="container">
+      <div class="card auth-card">
+        <p class="hero-eyebrow">旅 途</p>
+        <h2 class="auth-title" id="auth-title">欢迎回来</h2>
+        <p class="auth-sub" id="auth-sub">登录后开启你的 AI 旅行推荐</p>
+
+        <form id="auth-form" class="auth-form" autocomplete="on">
+          <label class="field-label" for="auth-username">用户名</label>
+          <input id="auth-username" class="text-input" type="text" autocomplete="username"
+                 maxlength="20" placeholder="3-20 个字符" required />
+
+          <label class="field-label" for="auth-password" style="margin-top:18px">密码</label>
+          <input id="auth-password" class="text-input" type="password" autocomplete="current-password"
+                 maxlength="64" placeholder="至少 6 位" required />
+
+          <p id="auth-error" class="form-error" hidden></p>
+
+          <button id="auth-submit" class="cta" type="submit">登 录</button>
+        </form>
+
+        <p class="auth-switch" id="auth-switch">
+          还没有账号？<a href="#" id="auth-toggle">注册一个</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 已登录应用 -->
+  <div id="app" hidden>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">AI 智能旅行推荐</p>
+      <h1 class="hero-title">遇见，你的下一程</h1>
+      <p class="hero-sub">告诉我们你的偏好，为你定制最合心意的目的地</p>
+    </div>
+  </section>
+
+  <!-- 偏好表单 -->
+  <section class="form-section">
+    <div class="container">
+      <div class="card form-card">
+
+        <div class="form-row">
+          <label class="field-label" for="date">出行日期</label>
+          <div class="field-control">
+            <input id="date" type="date" class="text-input date-field" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">出行天数</label>
+          <div class="field-control">
+            <div class="chips" data-group="days">
+              <button type="button" class="chip" data-value="3">3 天</button>
+              <button type="button" class="chip is-active" data-value="5">5 天</button>
+              <button type="button" class="chip" data-value="7">7 天</button>
+              <button type="button" class="chip" data-value="10">10 天</button>
+              <button type="button" class="chip" data-value="15">15 天+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">预算水平</label>
+          <div class="field-control">
+            <div class="chips" data-group="budget">
+              <button type="button" class="chip" data-value="经济型">经济型</button>
+              <button type="button" class="chip is-active" data-value="舒适型">舒适型</button>
+              <button type="button" class="chip" data-value="高端型">高端型</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">旅行风格 <span class="field-hint">可多选</span></label>
+          <div class="field-control">
+            <div class="chips" data-group="styles">
+              <button type="button" class="chip" data-value="自然风光">自然风光</button>
+              <button type="button" class="chip" data-value="历史文化">历史文化</button>
+              <button type="button" class="chip" data-value="美食">美食</button>
+              <button type="button" class="chip" data-value="城市漫步">城市漫步</button>
+              <button type="button" class="chip" data-value="海岛度假">海岛度假</button>
+              <button type="button" class="chip" data-value="户外探险">户外探险</button>
+              <button type="button" class="chip" data-value="亲子">亲子</button>
+              <button type="button" class="chip" data-value="情侣浪漫">情侣浪漫</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">目的地区域</label>
+          <div class="field-control">
+            <div class="chips" data-group="region">
+              <button type="button" class="chip is-active" data-value="不限">不限</button>
+              <button type="button" class="chip" data-value="国内">国内</button>
+              <button type="button" class="chip" data-value="亚洲">亚洲</button>
+              <button type="button" class="chip" data-value="欧洲">欧洲</button>
+              <button type="button" class="chip" data-value="美洲">美洲</button>
+              <button type="button" class="chip" data-value="大洋洲">大洋洲</button>
+              <button type="button" class="chip" data-value="非洲">非洲</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">同行人数</label>
+          <div class="field-control">
+            <div class="chips" data-group="party">
+              <button type="button" class="chip" data-value="1">独自一人</button>
+              <button type="button" class="chip is-active" data-value="2">二人世界</button>
+              <button type="button" class="chip" data-value="3">三五好友</button>
+              <button type="button" class="chip" data-value="5">家庭出游</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="notes">补充要求 <span class="field-hint">选填</span></label>
+          <div class="field-control">
+            <input id="notes" class="text-input" type="text" maxlength="200"
+                   placeholder="例如：喜欢海边、想带老人小孩、避开人流……" />
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error" hidden></p>
+
+        <button id="recommend-btn" class="cta" type="button">
+          <span>生成我的旅行推荐</span>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 推荐结果 -->
+  <section class="results-section" id="results-section" hidden>
+    <div class="container">
+      <div class="results-head">
+        <h2 class="results-title">为你推荐</h2>
+        <p class="results-sub" id="results-sub"></p>
+      </div>
+      <div id="mode-note" class="mode-note" hidden></div>
+      <div id="results" class="results"></div>
+    </div>
+  </section>
+
+  <!-- 加载指示 -->
+  <div id="loading" class="loading" hidden>
+    <div class="loading-ring" aria-hidden="true"></div>
+    <p class="loading-text">正在为你寻找最合适的去处…</p>
+  </div>
+
+  <!-- 实时 AI 对话 -->
+  <button id="chat-fab" type="button" class="chat-fab" aria-label="打开 AI 对话">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>AI 助手</span>
+  </button>
+
+  <div id="chat-panel" class="chat-panel" hidden>
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">旅途 AI 助手</div>
+        <div class="chat-status" id="chat-status">随时为你解答旅行问题</div>
+      </div>
+      <button type="button" id="chat-close" class="chat-close" aria-label="关闭对话">✕</button>
+    </div>
+    <div id="chat-messages" class="chat-messages"></div>
+    <form id="chat-form" class="chat-input-row">
+      <input id="chat-input" class="chat-input" type="text" maxlength="500"
+             placeholder="问问你的旅行问题…（如：9 月去云南穿什么？）" autocomplete="off" />
+      <button type="submit" id="chat-send" class="chat-send" aria-label="发送">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  </div><!-- /#app -->
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>旅途 · AI 旅行推荐 — 简约而不简单的出发</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
